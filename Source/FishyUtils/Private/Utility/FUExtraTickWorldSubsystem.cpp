@@ -96,7 +96,7 @@ void UFUExtraTickWorldSubsystem::Deinitialize()
 	/*----------------------------------------------------------------------------
 		Core
 	----------------------------------------------------------------------------*/
-void UFUExtraTickWorldSubsystem::RegisterDynamicCallback(FFUExtraTickDynamicDelegate Delegate, EFUExtraTickGroup TickGroup)
+void UFUExtraTickWorldSubsystem::RegisterDynamicCallback(EFUExtraTickGroup TickGroup, FFUExtraTickDynamicDelegate Delegate)
 {
 	GetTicker(GetEngineTickGroup(TickGroup)).DynamicDelegate.Add(Delegate);
 }

@@ -122,7 +122,7 @@ public:
 	----------------------------------------------------------------------------*/
 public:
 	UFUNCTION(BlueprintCallable, Category="FishyUtils|ExtraTick")
-	void RegisterDynamicCallback(FFUExtraTickDynamicDelegate Delegate, EFUExtraTickGroup TickGroup);
+	void RegisterDynamicCallback(EFUExtraTickGroup TickGroup, FFUExtraTickDynamicDelegate Delegate);
 
 	UFUNCTION(BlueprintCallable, Category="FishyUtils|ExtraTick")
 	void UnRegisterDynamicCallback(EFUExtraTickGroup TickGroup, FFUExtraTickDynamicDelegate Delegate);
