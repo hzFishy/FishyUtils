@@ -134,6 +134,18 @@ namespace FU::Utils
 		
 		bool IsEmpty() const;
 		
+		FFUMessageBuilder& operator=(const char* Str)
+		{
+			Message = Str;
+			return *this;
+		}
+		
+		FFUMessageBuilder& operator=(const FString& Str)
+		{
+			Message = Str;
+			return *this;
+		}
+		
 #if UE_VERSION_NEWER_THAN_OR_EQUAL(5, 6, 0)
 		template <typename... Types>
 		FFUMessageBuilder& Resetf(UE::Core::TCheckedFormatString<FString::FmtCharType, Types...> Fmt, Types... Args)
@@ -211,7 +223,7 @@ namespace FU::Utils
 		}
 #endif
 		
-		const FString& GetMessage() const { return Message; };
+		const FString& GetMessage() const { return Message; }
 		
 	protected:
 		FString Message;

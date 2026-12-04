@@ -79,6 +79,11 @@ namespace FU::Draw
 	FISHYUTILS_API void DrawDebugSphereFrame(const UWorld* World, const FVector& Location, float Radius, FColor Color,
 		float Thickness = 2, uint8 DepthPriority = 0);
 	
+	FISHYUTILS_API void DrawDebugSphereWithSegments(const UWorld* World, const FVector& Location, float Radius, FColor Color,
+		float Time, int32 NumSegments, float Thickness = 2, uint8 DepthPriority = 0, uint32 BatchID = 0);
+	FISHYUTILS_API void DrawDebugSphereWithSegmentsFrame(const UWorld* World, const FVector& Location, float Radius, FColor Color,
+		int32 NumSegments, float Thickness = 2, uint8 DepthPriority = 0);
+	
 	
 	FISHYUTILS_API void DrawDebugCircle(const UWorld* World, const FVector& Location, float Radius, const FColor& Color, 
 		float Time, float Thickness = 2, uint8 DepthPriority = 0, uint32 BatchID = 0, bool bDrawAxis = false, 

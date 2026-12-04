@@ -192,15 +192,25 @@ void FU::Draw::Advanced::DrawDebugDirectionalArrowFrame(const UWorld* World, con
 void FU::Draw::DrawDebugSphere(const UWorld* World, const FVector& Location, float Radius, FColor Color, float Time,
 	float Thickness, uint8 DepthPriority, uint32 BatchID)
 {
-	if (ULineBatchComponent* const LineBatcher = GetDebugLineBatcher(World, Time, (DepthPriority == SDPG_Foreground)))
-	{
-		LineBatcher->DrawSphere(Location, Radius, 10, Color, Time, DepthPriority, Thickness, BatchID);
-	}
+	FU::Draw::DrawDebugSphereWithSegments(World, Location, Radius, Color, Time, 10, Thickness, DepthPriority, BatchID);
 }
 void FU::Draw::DrawDebugSphereFrame(const UWorld* World, const FVector& Location, float Radius, FColor Color,
 	float Thickness, uint8 DepthPriority)
 {
-	FU::Draw::DrawDebugSphere(World, Location, Radius, Color, 0, Thickness, DepthPriority);
+	FU::Draw::DrawDebugSphereWithSegmentsFrame(World, Location, Radius, Color, 10, Thickness, DepthPriority);
+}
+
+void FU::Draw::DrawDebugSphereWithSegments(const UWorld* World, const FVector& Location, float Radius, FColor Color, float Time, int32 NumSegments, float Thickness, uint8 DepthPriority, uint32 BatchID)
+{
+	if (ULineBatchComponent* const LineBatcher = GetDebugLineBatcher(World, Time, (DepthPriority == SDPG_Foreground)))
+	{
+		LineBatcher->DrawSphere(Location, Radius, NumSegments, Color, Time, DepthPriority, Thickness, BatchID);
+	}
+}
+
+void FU::Draw::DrawDebugSphereWithSegmentsFrame(const UWorld* World, const FVector& Location, float Radius, FColor Color, int32 NumSegments, float Thickness, uint8 DepthPriority)
+{
+	FU::Draw::DrawDebugSphereWithSegments(World, Location, Radius, Color, 0, NumSegments, Thickness, DepthPriority);
 }
 
 
