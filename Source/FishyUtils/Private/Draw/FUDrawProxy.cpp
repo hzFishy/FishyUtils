@@ -98,6 +98,7 @@ uint32 FFUDrawProxySceneProxy::GetMemoryFootprint() const
 uint32 FFUDrawProxySceneProxy::GetAllocatedSize(void) const
 {
 	return FDebugRenderSceneProxy::GetAllocatedSize() + 
+		AdvancedTexts.GetAllocatedSize() +
 		AdvancedSolidLines.GetAllocatedSize() +
 		AdvancedSpheres.GetAllocatedSize() +
 		AdvancedArrows.GetAllocatedSize();
