@@ -4,6 +4,7 @@
 #include "Draw/FUDraw.h"
 #include "CanvasItem.h"
 #include "EngineUtils.h"
+#include "Asserts/FUAsserts.h"
 #include "Blueprint/SlateBlueprintLibrary.h"
 #include "Components/BillboardComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -100,6 +101,14 @@ UFUDrawComponent* FU::Draw::Advanced::GetProxyComponent(const UWorld* World)
 	{
 		AFUDrawProxyActor* Actor = *It;
 		return Actor->DrawComponent.Get();
+	}
+	
+	FString RayTracingModeString;
+	GConfig->GetString(FPlatformProperties::GetRuntimeSettingsClassName(), TEXT("RayTracingMode"), RayTracingModeString, GEngineIni);
+	
+	if (!ensureMsgf(!RayTracingModeString.Equals(TEXT("Disabled"), ESearchCase::IgnoreCase), TEXT("Platform RayTracingMode is Disabled, this causes crashes when using FU::Draw::Advanced")))
+	{
+		return nullptr;
 	}
 	
 	// create
